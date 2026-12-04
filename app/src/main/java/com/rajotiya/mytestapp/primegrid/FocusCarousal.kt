@@ -2,6 +2,7 @@ package com.rajotiya.mytestapp.primegrid
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,13 +38,20 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
+import com.rajotiya.mytestapp.R
 import com.rajotiya.mytestapp.aob_revamp.ui.theme.textColorDark
 import com.rajotiya.mytestapp.aob_revamp.ui.theme.textColorExtraLight
 import com.rajotiya.mytestapp.aob_revamp.ui.theme.textColorLight
@@ -194,8 +202,49 @@ data class Course(val id: Int, val title: String, val lessons: Int)
 fun GenericCarouselDemoScreen() {
     val courses = List(8) { Course(id = it, title = "Course ${it + 1}", lessons = 10 + it) }
 
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(color = Color(0xff161616))
+            .padding(16.dp)
+    ) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+            Image(painter = painterResource(R.drawable.ic_mb_prime), contentDescription = null)
+            Text("MB Prime", fontSize = 18.sp, color = Color.White, fontFamily = getFontFamily(weight = FontWeight.Medium))
+        }
+        Spacer(Modifier.height(12.dp))
+        Text(buildAnnotatedString {
+            append("Access Exclusive \n")
+            withStyle(
+                SpanStyle(
+                    fontFamily = getFontFamily(weight = FontWeight.SemiBold, fontStyle = FontStyle.Italic), fontSize = 22.sp, brush = Brush.linearGradient(
+                        colors = listOf(
+                            Color(0xff856220),
+                            Color(0xfff1ea82),
+                            Color(0xffbf923d),
+                            Color(0xfff4e683),
+                            Color(0xff4e341b),
+                        )
+                    )
+                )
+            ) { append("Owner-Listed ") }
+            append("Properties")
+        }, fontFamily = getFontFamily(), fontSize = 22.sp, lineHeight = 36.sp, color = Color(0xffe8e8e8), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+
+        Spacer(Modifier.height(32.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.width(60.dp).height(1.dp).background(brush = Brush.linearGradient(colors = listOf(Color.Transparent, Color(0xffffde82)))))
+            Spacer(Modifier.width(12.dp))
+            Text("Choose a Plan", color = Color(0xffefd899), fontFamily = getFontFamily(), fontSize = 14.sp)
+            Spacer(Modifier.width(12.dp))
+            Box(Modifier.width(60.dp).height(1.dp).background(brush = Brush.linearGradient(colors = listOf(Color(0xffffde82), Color.Transparent))))
+        }
+
+        Spacer(Modifier.height(30.dp))
         FocusCarousel(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 30.dp),
             items = courses,
             key = { it.id },
             cardWidth = 205.dp
